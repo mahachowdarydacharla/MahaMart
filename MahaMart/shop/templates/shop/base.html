@@ -1,2 +1,13 @@
-{% load static %}<!doctype html><html lang="en"><head><meta name="google-site-verification" content="0bP3AnHO53dKrXnCmmZyuaJgR8WLJebRxC-rXmd5uGw" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MahaMart - Online Shopping Website</title>
+{% load static %}<!doctype html><html lang="en"><head><link rel="manifest" href="{% static 'shop/manifest.json' %}">
+<meta name="theme-color" content="#4338ca">
+<link rel="apple-touch-icon" href="{% static 'shop/icon-192.png' %}">
+
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/service-worker.js')
+            .catch(console.error);
+    });
+}
+</script><meta name="google-site-verification" content="0bP3AnHO53dKrXnCmmZyuaJgR8WLJebRxC-rXmd5uGw" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MahaMart - Online Shopping Website</title>
 <meta name="description" content="MahaMart is an online shopping demo developed by Mahalakshmi. Explore fashion, electronics and everyday essentials."><link rel="stylesheet" href="{% static 'shop/style.css' %}"></head><body><header><a class="brand" href="/">🛍 MahaMart</a><nav><a href="/">Home</a>{% if user.is_authenticated %}<a href="/wishlist/">Wishlist</a><a href="/cart/">Cart</a><a href="/orders/">Orders</a><form method="post" action="/logout/">{% csrf_token %}<button>Logout</button></form>{% else %}<a href="/login/">Login</a><a href="/register/">Register</a>{% endif %}</nav></header><main>{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main><footer>MahaMart · Shop Smart, Live Better. · Educational demo — no real purchases</footer></body></html>
