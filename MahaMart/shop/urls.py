@@ -15,3 +15,16 @@ def sitemap_view(request):
     return HttpResponse(xml, content_type="application/xml")
 
 urlpatterns.append(path("sitemap.xml", sitemap_view))
+from pathlib import Path
+from django.http import FileResponse
+
+def service_worker(request):
+    file_path = Path(__file__).resolve().parent / "static" / "shop" / "service-worker.js"
+    response = FileResponse(
+        file_path.open("rb"),
+        content_type="application/javascript"
+    )
+    response["Cache-Control"] = "no-cache"
+    return response
+
+urlpatterns.append(path("service-worker.js", service_worker))
