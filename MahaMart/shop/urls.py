@@ -28,3 +28,16 @@ def service_worker(request):
     return response
 
 urlpatterns.append(path("service-worker.js", service_worker))
+def robots_txt(request):
+    content = """User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /cart/
+Disallow: /orders/
+Disallow: /wishlist/
+Sitemap: https://mahamart.onrender.com/sitemap.xml
+"""
+    return HttpResponse(content, content_type="text/plain")
+
+
+urlpatterns.append(path("robots.txt", robots_txt))
